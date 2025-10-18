@@ -1,0 +1,59 @@
+# 🧠 Issue Log — Git Branching and File Isolation
+
+**Date:** 2025-10-18  
+**Topic:** Git  
+**Category:** Version Control / Branching / Troubleshooting  
+---
+## ⚡ TL;DR
+Untracked files in Git appear in all branches until committed. Use selective `git add` and commit on the intended branch to isolate files. If you accidentally staged the wrong files, you can unstage them with `git restore --staged <file>`. Always verify your current branch before committing.
+---
+## 🐞 Problem
+When creating child branches in Git and adding new files, all the newly created files appeared under **every branch**, instead of being isolated to the specific branch where they were created.
+---
+## 🧪 Context
+- Just reinstalled Git and cloned the `main` branch from remote.  
+- Created multiple child branches locally.  
+- Created 4 new files thinking they would only exist in the child branch.  
+- No commits or pushes had been made yet.  
+- Files were showing across all branches, causing confusion.
+---
+## 🔍 What I Tried
+- Initially created child branches and added files without committing.  
+- Used `git add .` which staged all files.  
+- Switched branches to check if files disappeared (they didn’t).  
+- Consulted Git documentation and commands for staging, branching, and committing.
+---
+## 🛠️ Final Solution
+1. **Understand untracked vs staged files**  
+   - Untracked files exist in the working directory and are visible across branches until committed.  
+2. **Unstage unwanted files if accidentally staged**
+   ```bash
+   git restore --staged file3.txt file4.txt
+3. Commit selectively per branch
+On branch-A, staged and committed only file1.txt and file2.txt:
+```bash
+  git add file1.txt file2.txt
+  git commit -m "Add file1 and file2 to branch-A"
+  git push origin branch-A
+On branch-B, staged and committed the other files:
+  ```bash
+  git checkout branch-B
+  git add file3.txt file4.txt
+  git commit -m "Add file3 and file4 to branch-B"
+  git push origin branch-B
+---
+4. Avoid using git add . unless you intend to stage all files.
+5. Verify branch isolation
+6. ```bash 
+  git checkout branch-A
+  ls    # only files committed to branch-A appear
+  git checkout branch-B
+  ls    # only files committed to branch-B appear
+
+7. 😎Key Lessons Learned:
+  Untracked files are visible in all branches until committed.
+  Commits define branch-specific changes.
+  Always check your current branch with git branch before committing.
+  Use selective git add for precise control.
+  git restore --staged <file> is very useful to remove files from staging without deleting them.
+  A personal troubleshooting log helps reinforce learning and acts as future reference.
